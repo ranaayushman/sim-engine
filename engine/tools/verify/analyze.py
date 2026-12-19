@@ -257,7 +257,11 @@ def backend_catalog(p, folder):
             scores = [dict({'tag_id': ev['tag'], 'score': ev['score']}, **({'when': AE_COND(ev['if'])} if ev.get('if') else {}))
                       for ev in (c.get('evidence') or []) + (sc.get('evidence_after') or []) if kind_of(ev.get('if')) != 'state']
             opts.append({'option_id': f'{sid}-{c["id"]}', 'label': c['text'], 'scores': scores})
-        scenes.append({'choice_point_id': sid, 'interaction_type': 'scored_choice', 'options': opts})
+        # panels aren't options: list them as inspect taps so the backend credits opening them
+        pre = ([{'event_type': 'inspect', 'option_ids': [f'{sid}-panel-{x["id"]}' for x in sc['panels']]}]
+               if sc.get('panels') else [])
+        scenes.append({'choice_point_id': sid, 'interaction_type': 'scored_choice', 'options': opts,
+                       'prerequisites': pre})
     for d in range(1, 9):
         json.dump({'schema_version': 1, 'day': d, 'scenes': scenes if d == 1 else [], 'computed_rules': [], 'micro_tags': []},
                   open(os.path.join(folder, f'day{d}-micro-tag.json'), 'w'))
@@ -270,7 +274,9 @@ def score_backend(p, events, version):
                for e in sorted(events, key=lambda e: e['client_seq']) if e['event_type'] == 'option_chosen' and e['scene_id'] in p['scenes']]
     exposures = [{'choice_point_id': e['scene_id'], 'visible_option_ids': [f'{e["scene_id"]}-{o["option_id"]}' for o in e['options_rendered'] or []]}
                  for e in events if e['event_type'] == 'choice_presented' and e['scene_id'] in p['scenes']]
-    micro = mte.finalize_microtags(choices, catalog_version=version)
+    taps = [{'option_id': f'{e["scene_id"]}-panel-{e["payload"].get("panel_id") or e["payload"].get("panel")}'}
+            for e in events if e['event_type'] == 'panel_opened' and e['scene_id'] in p['scenes']]
+    micro = mte.finalize_microtags(choices, interaction_events=taps, catalog_version=version)
     tags = mte.score_tags_v2(micro, exposures=exposures, catalog_version=version)
     traits = mte.score_traits_v2(tags, catalog_version=version)
     return {'tags': {t: {'net': v['net'], 'chances': v['chances']} for t, v in tags.items() if v['chances'] or v['net']},
