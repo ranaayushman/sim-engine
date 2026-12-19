@@ -3,7 +3,7 @@
 For each story: static checks of its evidence map against the AlphaEngine tag list; per-run checks that every
 decision was captured and the money adds up; the event contract (raw and through an adapter); and scores from
 four scorers on the same runs: the repo's score.py rules, an independent recompute from the spec, the backend's
-microtag_engine (catalogue exported to its day-file format) and AlphaEngine's run_pipeline (catalogue CSV).
+completion endpoint (replay.js + score_replay) and AlphaEngine's run_replay_pipeline on the same replay.
 usage (from the repo root, with the backend venv's python, which has alpha_engine + pandas):
   ../alphape-backend-master/venv/bin/python engine/tools/verify/analyze.py laptop_refund pehli_kamaai
 Reads engine/reports/verification/runs/<story>/*.json (from play.py), writes engine/reports/verification/<story>/.
@@ -20,11 +20,12 @@ sys.path.insert(0, os.path.join(ENGINE, 'tools'))
 import pack as packlib
 from alpha_engine.contracts.events import Event, EventType, REQUIRED_PAYLOAD
 from alpha_engine.content.catalogue import load_catalogue, load_traits, TRAIT_OF_TAG, COMPUTED_TAGS
-from alpha_engine.pipeline import run_pipeline
 import alpha_engine
 spec = importlib.util.spec_from_file_location('microtag_engine', os.path.join(BACKEND, 'app/services/microtag_engine.py'))
 mte = importlib.util.module_from_spec(spec); spec.loader.exec_module(mte)
 load_traits()
+sys.path.insert(0, BACKEND)
+from app.services import engine_story_completion as esc  # the server's own replay + scoring
 FAM = ['PL', 'VE', 'IC', 'RJ', 'FT', 'AD']
 BT = {'ImpulseControl': 'IC', 'Planning': 'PL', 'Verification': 'VE', 'RiskJudgement': 'RJ', 'FollowThrough': 'FT', 'Adaptability': 'AD'}
 
@@ -169,19 +170,35 @@ def AE_COND(cond):
 
 
 import re as _re
-_NOTE = _re.compile(r'^\[([+-]?\d)\]')
+_NOTE = _re.compile(r'^\[([+-]?\d)\]\s*')
+
+
+def note_scores(p):
+    """(tag, note without its score) -> score, from the story; player builds ship notes without the score"""
+    out = {}
+    def walk(x):
+        if isinstance(x, list):
+            for y in x: walk(y)
+        elif isinstance(x, dict):
+            m = _NOTE.match(x['note']) if 'tag' in x and isinstance(x.get('note'), str) else None
+            if m: out[(x['tag'], x['note'][m.end():])] = int(m.group(1))
+            for y in x.values(): walk(y)
+    walk(p)
+    return out
 
 
 def score_runtime(p, events):
     """The story's full scoring intent: runtime tags whose note starts with [+1] / [0] / [-1]
     (choice tags, scene tags_after and timed-check outcomes). One note = one chance."""
-    tags = collections.defaultdict(lambda: [0, 0])
+    tags = collections.defaultdict(lambda: [0, 0]); scores = note_scores(p)
     ev = sorted(events, key=lambda e: e['client_seq'])
     for e in ev:
         if e['event_type'] != 'tag_observed': continue
-        m = _NOTE.match((e.get('payload') or {}).get('note') or '')
-        if not m: continue
-        t = e['payload']['tag']; tags[t][0] += int(m.group(1)); tags[t][1] += 1
+        t, note = e['payload']['tag'], e['payload'].get('note') or ''
+        m = _NOTE.match(note)  # runs recorded before builds stripped the score still carry it
+        score = int(m.group(1)) if m else scores.get((t, note))
+        if score is None: continue
+        tags[t][0] += score; tags[t][1] += 1
     # a rule whose condition didn't hold (e.g. "+1 if the terms were opened") is still a chance: 0, never missing
     picks = [i for i, e in enumerate(ev) if e['event_type'] == 'option_chosen' and e.get('scene_id') in p['scenes']]
     for k, i in enumerate(picks):
@@ -269,19 +286,32 @@ def backend_catalog(p, folder):
     return folder
 
 
-def score_backend(p, events, version):
-    choices = [{'choice_point_id': e['scene_id'], 'option_id': f'{e["scene_id"]}-{e["option_id"]}'}
-               for e in sorted(events, key=lambda e: e['client_seq']) if e['event_type'] == 'option_chosen' and e['scene_id'] in p['scenes']]
-    exposures = [{'choice_point_id': e['scene_id'], 'visible_option_ids': [f'{e["scene_id"]}-{o["option_id"]}' for o in e['options_rendered'] or []]}
-                 for e in events if e['event_type'] == 'choice_presented' and e['scene_id'] in p['scenes']]
-    taps = [{'option_id': f'{e["scene_id"]}-panel-{e["payload"].get("panel_id") or e["payload"].get("panel")}'}
-            for e in events if e['event_type'] == 'panel_opened' and e['scene_id'] in p['scenes']]
-    micro = mte.finalize_microtags(choices, interaction_events=taps, catalog_version=version)
-    tags = mte.score_tags_v2(micro, exposures=exposures, catalog_version=version)
-    traits = mte.score_traits_v2(tags, catalog_version=version)
-    return {'tags': {t: {'net': v['net'], 'chances': v['chances']} for t, v in tags.items() if v['chances'] or v['net']},
-            'traits': {BT.get(t, t): {'net': v['net'], 'chances': v['chances'], 'score': v['score'], 'band': v['band'], 'enough': v['enough_evidence']} for t, v in traits.items()},
-            'skipped': micro.get('skipped', [])}
+def replay_files(name):
+    """the files the server would replay with: this story (with its scoring), runtime.js and replay.js"""
+    from pathlib import Path
+    return {'story': Path(packlib.story_path(name)), 'runtime': Path(ENGINE, 'core', 'runtime.js'), 'replay': Path(ENGINE, 'tools', 'replay.js')}
+
+
+def score_server(p, events, files, attempt):
+    """The completion endpoint's scoring: replay.js, then AlphaEngine via the backend's score_replay.
+    Returns (backend, alpha, problems); a replay the server would refuse scores nothing."""
+    rep = esc.replay_attempt(files, sorted(events, key=lambda e: e['client_seq']))
+    if not rep.get('ok'):
+        return {'tags': {}, 'traits': {}, 'skipped': []}, {'tags': {}, 'traits': {}}, rep.get('problems') or ['replay failed']
+    release = {'content_version': p['meta']['content_version'], 'set_code': p['meta'].get('set_code'),
+               'tag_catalog_version': p['meta'].get('tag_catalog_version')}
+    profile, tags, _, _ = esc.score_replay(rep, 'verify', attempt, release)
+    btags = {t: {'net': v['net'], 'chances': v['chances']} for t, v in tags.items() if v['chances'] or v['net']}
+    net = collections.Counter()
+    for t, v in tags.items(): net[BT.get(v['trait'], v['trait'])] += v['net']
+    btraits = {BT.get(n, n): {'net': net[BT.get(n, n)], 'chances': v['chances'], 'score': v['score'], 'band': v['band'],
+                              'enough': v['chances'] > 0} for n, v in profile['traits']['by_trait'].items()}
+    from alpha_engine.pipeline import run_replay_pipeline
+    t = run_replay_pipeline([{'replay': rep, 'uuid': 'verify', 'attempt_id': attempt}], run_id=attempt)
+    atags = {x.micro_tag: {'net': int(x.net), 'chances': int(x.opportunities)} for x in t.tag_scores.itertuples()}
+    atraits = {x.trait: {'net': int(x.net), 'chances': int(x.opportunities), 'score': None if pd.isna(x.score) else round(float(x.score), 1),
+                         'band': x.band, 'enough': bool(x.enough_evidence)} for x in t.trait_scores.itertuples()}
+    return {'tags': btags, 'traits': btraits, 'skipped': []}, {'tags': atags, 'traits': atraits}, []
 
 
 # ---------------- contract ----------------
@@ -420,6 +450,7 @@ def main(name):
     mte.CATALOG_DIRS[ver] = __import__('pathlib').Path(backend_catalog(p, os.path.join(out, 'backend_catalog')))
     mte._option_index.cache_clear() if hasattr(mte._option_index, 'cache_clear') else None
     R['static']['backend_catalog_errors'] = [e for d in mte.load_all_days(ver) for e in mte.validate_day_file(d)]
+    files = replay_files(name)
     # per run
     per = []; all_rows = []; option_hits = collections.Counter(); endings = collections.Counter(); scenes_seen = collections.Counter()
     raw_invalid = collections.Counter(); raw_any = {}; unmapped_all = collections.Counter(); adapt_invalid = []
@@ -433,18 +464,13 @@ def main(name):
         unmapped_all.update(unm); adapt_invalid += inv; all_rows += rows_ok
         for sc, oid in c['chosen']: option_hits[(sc, oid)] += 1; scenes_seen[sc] += 1
         endings[d['ending']] += 1
-        sp, rp, be, rt, fx = score_spec(p, d['events']), score_repo(p, d['events']), score_backend(p, d['events'], ver), score_runtime(p, d['events']), score_facts(p, d['events'])
-        per.append({'run': i, 'avatar': d['f'].get('avatar'), 'ending': d['ending'], 'balance': d['bal'], **{k: v for k, v in c.items() if k != 'chosen'},
+        sp, rp, rt, fx = score_spec(p, d['events']), score_repo(p, d['events']), score_runtime(p, d['events']), score_facts(p, d['events'])
+        be, al, rprob = score_server(p, d['events'], files, d['events'][0]['attempt_id'])
+        c['problems'] = c['problems'] + [f'replay refused: {x}' for x in rprob]
+        per.append({'alpha': al, 'run': i, 'avatar': d['f'].get('avatar'), 'ending': d['ending'], 'balance': d['bal'], **{k: v for k, v in c.items() if k != 'chosen'},
                     'spec': sp, 'repo': rp, 'backend': be, 'runtime': rt, 'facts': fx, 'attempt_id': d['events'][0]['attempt_id'], 'person': person})
-    # AlphaEngine on every run at once
-    evdf = pd.DataFrame(all_rows)
-    tables = run_pipeline(evdf, cat, run_id='verify-' + name, with_v0=False)
-    ts, tr = tables.tag_scores, tables.trait_scores
-    for r in per:
-        a = r['attempt_id']
-        r['alpha'] = {'tags': {x.micro_tag: {'net': int(x.net), 'chances': int(x.opportunities)} for x in ts[ts.attempt_id == a].itertuples()},
-                      'traits': {x.trait: {'net': int(x.net), 'chances': int(x.opportunities), 'score': None if pd.isna(x.score) else round(float(x.score), 1),
-                                           'band': x.band, 'enough': bool(x.enough_evidence)} for x in tr[tr.attempt_id == a].itertuples()}}
+    # backend and alpha are both the server's replay path (score_server); the catalogue exports above are
+    # only checked for loading, since their formats can't express "opened this panel" (AE_COND)
     R['contract'] = {'raw_events': sum(len(d['events']) for d in runs), 'raw_rejected_events': sum(raw_any.values()), 'raw_rejection_reasons': dict(raw_invalid.most_common(12)), 'our_event_types_not_in_alpha_allowlist': sorted({t for t in raw_any} - {x.value for x in EventType}),
                      'adapted_valid': len(all_rows), 'adapted_invalid': adapt_invalid[:10], 'unmapped_types': dict(unmapped_all)}
     R['coverage'] = {'options_total': R['static']['options'], 'options_played': len(option_hits),
@@ -462,7 +488,7 @@ def main(name):
                 if (x.get('net'), x.get('chances')) == (y.get('net'), y.get('chances')): same += 1
                 elif len(diffs) < 6: diffs.append({'run': r['run'], 'trait': f, a: (x.get('net'), x.get('chances')), b: (y.get('net'), y.get('chances'))})
         return {'trait_rows': tot, 'identical_net_and_chances': same, 'examples': diffs}
-    R['agreement'] = {'note': 'runtime = full scoring intent from [+1]/[0]/[-1] tag notes; spec = recompute of the catalogue layer; repo = engine/tools/score.py', 'spec_vs_backend': agree('spec', 'backend', ''), 'spec_vs_alpha': agree('spec', 'alpha', ''),
+    R['agreement'] = {'note': 'backend = the completion endpoint (replay.js + score_replay); alpha = AlphaEngine run_replay_pipeline on the same replay; spec = independent recompute; runtime = [+1]/[0]/[-1] tag notes; repo = engine/tools/score.py', 'spec_vs_backend': agree('spec', 'backend', ''), 'spec_vs_alpha': agree('spec', 'alpha', ''),
                       'backend_vs_alpha': agree('backend', 'alpha', ''), 'spec_vs_repo_score_py': agree('spec', 'repo', ''), 'runtime_vs_spec': agree('runtime', 'spec', ''), 'runtime_vs_backend': agree('runtime', 'backend', ''), 'runtime_vs_alpha': agree('runtime', 'alpha', ''), 'runtime_vs_facts': agree('runtime', 'facts', '')}
     def tag_agree(a, b):
         out = {}

@@ -1146,9 +1146,12 @@ function finishChoice(n, c) {
 }
 function choose(n, c) {
   const s = S();
+  // a stale button or pay confirmation from a scene the story has left must not pick or charge again
+  if (N[s.node] !== n) return;
   const cost = c.cost ? val(c.cost, s) : 0;
   if (cost > 0) {
     confirmPay(cost, val(c.why, s) || val(c.t, s), () => {
+      if (N[S().node] !== n) return;
       if (!G.pay(cost, val(c.why, s) || val(c.t, s), c.cat, c.fee)) {
         declined(cost, c);
         return;

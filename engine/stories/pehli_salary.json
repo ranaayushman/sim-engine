@@ -4,7 +4,7 @@
   "title": "Pehli Salary",
   "brand": "AlphaPE · College Set C (engine test)",
   "pitch": "Your first job in Pune. ₹32,000 a month, a probation review, and everyone has a plan for your money.",
-  "content_version": "pehli-salary-setC-0.3",
+  "content_version": "pehli-salary-setC-0.4",
   "tag_catalog_version": "college-v2-draft",
   "set_code": "COLLEGE_S3",
   "audience": "college",
@@ -41,7 +41,7 @@
   {
    "id": "sameer",
    "speaker": "SAMEER",
-   "name": "Sameer",
+   "name": "{g:Sameer|Sanya}",
    "bio": "Flatmate. On a PIP. Believes in tips.",
    "look": {
     "skin": "#b07a50",
@@ -57,7 +57,7 @@
   {
    "id": "joel",
    "speaker": "JOEL",
-   "name": "Joel",
+   "name": "{g:Joel|Jessy}",
    "bio": "Flatmate. Pays rent on Day 1. Owns a rice cooker.",
    "look": {
     "skin": "#8d5a3b",

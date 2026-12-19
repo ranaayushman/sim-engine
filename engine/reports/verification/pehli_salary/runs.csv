@@ -1,0 +1,11 @@
+run,avatar,ending,final_balance,events,decision_scenes_shown,decisions_captured,payments,credits,ledger_ok,problems
+0,m,A_certificate_in_hand,636,228,41,41,10,2,True,
+1,f,B_two_days_early,5015,238,39,39,13,2,True,
+2,m,A_certificate_in_hand,152,236,40,40,14,1,True,
+3,f,D_next_quarter,5291,245,39,39,16,3,True,
+4,m,D_next_quarter,643,224,39,39,10,2,True,
+5,f,D_next_quarter,201,222,39,39,8,2,True,
+6,m,A_certificate_in_hand,3523,238,40,40,14,3,True,
+7,f,A_certificate_in_hand,1607,241,40,40,14,2,True,
+8,m,B_two_days_early,152,258,40,40,13,2,True,
+9,f,A_certificate_in_hand,502,238,40,40,9,2,True,

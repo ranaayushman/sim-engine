@@ -45,6 +45,7 @@ def asset(f):
 
 def build(name):
     pack = packlib.load(name)
+    strip_scoring(pack)
     # custom art, baked into the page as data URIs; the story itself keeps no file paths
     ASSETS = {'chars': {}, 'rooms': {}}
     for c in pack['cast']:
@@ -71,6 +72,7 @@ def build(name):
     const ALWAYS_REMOTE=new Set(PACK.cast.filter(c=>c.remote).map(c=>c.speaker));
     const EP=Object.fromEntries(PACK.episodes.map(e=>[e.n,[e.title,e.tagline,e.previously||[],e.goal]]));
     const CAST=PACK.cast.map(c=>[c.id,c.name,c.bio]);
+    const castRows=()=>PACK.cast.map(c=>[c.id,RT.text(c.name),RT.text(c.bio)]);  // names may hold {g:him|her}
     const REMOTE=RT.REMOTE,BGMAP=RT.BGMAP,APP=RT.APP;
     ''' + tod + '''
     const UI={credits:()=>renderCredits(S())};
@@ -87,9 +89,9 @@ def build(name):
      pigtails:h=>[`<circle cx="64" cy="110" r="22" fill="${h}"/><circle cx="176" cy="110" r="22" fill="${h}"/>`,`<path d="M70 118 C70 70 98 58 120 58 C146 58 172 72 170 118 C160 102 150 96 146 92 C140 104 128 100 120 94 C112 102 100 104 94 92 C86 100 78 106 70 118Z" fill="${h}"/>`],
      curly:h=>["",Array.from({length:15},(_,i)=>{const a=Math.PI*(0.95+i*0.075);return `<circle cx="${(120+Math.cos(a)*48).toFixed(1)}" cy="${(112+Math.sin(a)*54).toFixed(1)}" r="${15+(i%3)*2}" fill="${h}"/>`}).join("")]};
     function addCharacter(id,name,o){if(CH[id]&&!o.force)return;
-     if(o.art){CH[id]={n:name,small:!!o.small,custom:true,svg(){return `<image href="${o.art[CUR_EX]||o.art.neutral}" width="240" height="612"/>`}};return}
+     if(o.art){CH[id]={get n(){return window.GW_RT?GW_RT.text(name):name},small:!!o.small,custom:true,svg(){return `<image href="${o.art[CUR_EX]||o.art.neutral}" width="240" height="612"/>`}};return}
      const [bk,fr]=(HAIRF[o.style]||HAIRF.swoop)(o.hair);
-     CH[id]={n:name,skin:o.skin,shade:o.shade,small:!!o.small,svg(){const k=this.skin,s=this.shade;return bk+NECK(k,s)+BODY(o.top,o.topD,"#ffffff")+FACE(k,s,{})+fr+(o.glasses?`<g fill="none" stroke="#2a1820" stroke-width="4"><rect x="84" y="108" width="34" height="26" rx="8"/><rect x="122" y="108" width="34" height="26" rx="8"/><path d="M118 118h4"/></g>`:"")}}}
+     CH[id]={get n(){return window.GW_RT?GW_RT.text(name):name},skin:o.skin,shade:o.shade,small:!!o.small,svg(){const k=this.skin,s=this.shade;return bk+NECK(k,s)+BODY(o.top,o.topD,"#ffffff")+FACE(k,s,{})+fr+(o.glasses?`<g fill="none" stroke="#2a1820" stroke-width="4"><rect x="84" y="108" width="34" height="26" rx="8"/><rect x="122" y="108" width="34" height="26" rx="8"/><path d="M118 118h4"/></g>`:"")}}}
     const roomSVG=(n,t)=>{const r=window.ASSETS.rooms[n];if(!r)return bgSVG(n,t);return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${r[t]||r.day||Object.values(r)[0]}" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/></svg>`};
     window.ART={charSVG,bgSVG:roomSVG,CH,addCharacter};''')
     art = sub(art, '${legs(id)}${c.svg()}', '${c.custom?"":legs(id)}${c.svg()}')
@@ -101,7 +103,7 @@ def build(name):
     body = re.sub(r'const\s+GATE\s*=\s*\{[^;]*\};', 'const OBJPOS={bedroom:{laptop:[84,60]},rooftop:{menu:[57,78]},cafe:{counter:[70,66]},shop:{counter:[56,70]},street:{window:[60,52]},kitchen:{counter:[30,56]},living:{laptop:[52,60]}};\nfor(const [r,a] of Object.entries(PACK.room_art||{}))if(a.objects)OBJPOS[r]={...OBJPOS[r],...a.objects};\nconst GATE=Object.fromEntries(Object.entries(RT.GATEB).map(([n,g])=>{const p=(OBJPOS[RT.BGMAP[n]]||{})[g.id];return p?[n,{x:p[0],y:p[1],label:g.label}]:null}).filter(Boolean));', body, count=1)
     # room objects: keep the ones the pack gives words to (and the calendar, which opens the notebook)
     body = sub(body, 'let bgKey="",bgFlip=0,', 'for(const [rn,a] of Object.entries(PACK.room_art||{}))if(a.spots)IDLE[rn]=Object.entries(a.spots).map(([label,[x,y]])=>({x,y,label}));\nfor(const [rn,list] of Object.entries(IDLE)){const texts=(PACK.rooms||{})[rn]||{};IDLE[rn]=list.filter(o=>o.act||(o.label in texts&&texts[o.label]!==null)).map(o=>o.act?o:{...o,say:()=>RT.text(texts[o.label])})}\nlet bgKey="",bgFlip=0,')
-    body = sub(body, 'function poke(id){if(mode!=="idle"&&mode!=="gate")return;', 'function poke(id){if(mode!=="idle"&&mode!=="gate")return;const pc=PACK.cast.find(c=>c.id===id);if(pc&&pc.poke){emit("npc_talked",{payload:{npc:id,room:S().vbg||S().bg}});bubbleAt(world.querySelector(`.actor[data-id="${id}"]`),pc.name,RT.text(pc.poke),pc.color);clearTimeout(poke.t);poke.t=setTimeout(hideBubble,2400);return}')
+    body = sub(body, 'function poke(id){if(mode!=="idle"&&mode!=="gate")return;', 'function poke(id){if(mode!=="idle"&&mode!=="gate")return;const pc=PACK.cast.find(c=>c.id===id);if(pc&&pc.poke){emit("npc_talked",{payload:{npc:id,room:S().vbg||S().bg}});bubbleAt(world.querySelector(`.actor[data-id="${id}"]`),RT.text(pc.name),RT.text(pc.poke),pc.color);clearTimeout(poke.t);poke.t=setTimeout(hideBubble,2400);return}')
     body = sub(body, 'const meId=()=>', 'PACK.cast.forEach(c=>{const a=window.ASSETS.chars[c.id];if(c.id==="you"){if(a){A.addCharacter("you",c.name,{art:a.m,force:true});A.addCharacter("youF",c.name,{art:a.f,force:true})}}else if(a||c.look)A.addCharacter(c.id,c.name,{...c.look,art:a&&a.m,force:true})});\nconst meId=()=>')
     body = sub(body, ' if(!app&&!n.ui){let who=null;', ' const gp=RT.GATEP[s.node];if(gp){const id=STAGE[gp.who];if(id){joinCast(gp.who);const i=(s.vcast||[]).indexOf(id);if(i>=0){mk(SLOTS[i%SLOTS.length],A.CH[id].small?57:46,gp.label||`Talk to ${A.CH[id].n}`,id);return}}}\n if(!app&&!n.ui){let who=null;')
     # countdown and recap money (moving money into a pot isn't spending)
@@ -120,7 +122,9 @@ def build(name):
 
     # ---------- tail: cards, notebook, credits ----------
     tail = read(WORLD, 'ui_tail.js')
-    tail = replace_func(tail, 'nameOf', 'function nameOf(sp){const c=PACK.cast.find(c=>c.speaker===sp);return c?c.name:sp.charAt(0)+sp.slice(1).toLowerCase()}')
+    tail = sub(tail, 'CAST.map(', 'castRows().map(')
+    tail = sub(tail, 'CAST.slice(1)', 'castRows().slice(1)')
+    tail = replace_func(tail, 'nameOf', 'function nameOf(sp){const c=PACK.cast.find(c=>c.speaker===sp);return c?RT.text(c.name):sp.charAt(0)+sp.slice(1).toLowerCase()}')
     tail = replace_func(tail, 'showTitle', 'function showTitle(){showCard(`<div class="ttl"><small>${esc(PACK.meta.brand||"")}</small><h1>${esc(PACK.meta.title)}</h1><p>${esc(PACK.meta.pitch||"")}</p><button class="go" id="tstart" type="button">Start</button></div>`,c=>{c.querySelector("#tstart").onclick=()=>{SND.init();SND.sfx("tap");if(!S().started)showAvatar();else showCast()}})}')
     tail = sub(tail, "You'll get to know them over 26 days.", "You'll get to know them over ${(PACK.meta.countdown||{day:30}).day} days.")
 
@@ -161,6 +165,16 @@ def build(name):
     dest = os.path.join(packlib.BUILDS, os.path.basename(packlib.story_path(name))[:-5] + '.html')
     open(dest, 'w').write(out)
     print(f'{os.path.relpath(dest)}  ({len(out) // 1024} KB)')
+
+
+def strip_scoring(x):
+    """Scoring rules stay on the server (content/engine_stories); the player's copy carries only story and choices."""
+    if isinstance(x, list):
+        for y in x: strip_scoring(y)
+    elif isinstance(x, dict):
+        for k in ('evidence', 'evidence_after'): x.pop(k, None)
+        if 'tag' in x and isinstance(x.get('note'), str): x['note'] = re.sub(r'^\[[+-]?\d\]\s*', '', x['note'])
+        for y in x.values(): strip_scoring(y)
 
 
 if __name__ == '__main__':

@@ -30,9 +30,28 @@ function emit(type,f){const s=S(),r=run();f=f||{};const id=rid(),m=CONTRACT[type
  const step=et==="scene_rendered"?++r.step:et==="choice_committed"?r.step:(f.step_no!==undefined?f.step_no:null);
  const e={event_id:id,source:MEAS.source,uuid:PLAYER,attempt_id:r.attempt_id,session_id:SESSION,client_seq:m?++r.seq:++r.tseq,event_type:et,
   scene_id:f.scene_id!==undefined?f.scene_id:(s.node||null),option_id:f.option_id||null,step_no:step,sim_day:s.d||null,
-  occurred_at:new Date().toISOString(),content_version:MEAS.content_version,schema_version:MEAS.schema_version,venue:MEAS.venue,
+  occurred_at:new Date().toISOString(),occurred_at_client:new Date().toISOString(),content_version:MEAS.content_version,schema_version:MEAS.schema_version,venue:MEAS.venue,
   payload,consent_version:null,measurement_version:null,options_rendered:f.options_rendered||null};
- const list=m?s.events:s.telemetry;list.push(e);if(list.length>MEAS.max)list.splice(0,list.length-MEAS.max);return e}
+ const list=m?s.events:s.telemetry;list.push(e);if(list.length>MEAS.max)list.splice(0,list.length-MEAS.max);
+ if(m&&API){clearTimeout(flushT);if(et==="attempt_completed")completeRun();else flushT=setTimeout(()=>flush().catch(()=>{}),800)}return e}
+// Sending: contract events go to the API named in ?api=, then the server scores the finished run.
+// shortcut: localhost APIs only and an optional sessionStorage "gw_token"; the app hands the game its API and token later.
+const API=(()=>{try{const u=new URL(new URLSearchParams(location.search).get("api")||"");return /^(localhost|127\.0\.0\.1)$/.test(u.hostname)?u.origin:null}catch(e){return null}})();
+let flushT=0,sending=null;
+function apiPost(path,body){const h={"Content-Type":"application/json"};let t=null;try{t=sessionStorage.getItem("gw_token")}catch(e){}if(t)h.Authorization="Bearer "+t;
+ return fetch(API+path,{method:"POST",headers:h,body:JSON.stringify(body)}).then(r=>r.json().catch(()=>({})).then(j=>r.ok?j:Promise.reject(new Error(typeof j.detail==="string"?j.detail:JSON.stringify(j.detail||r.status)))))}
+// everything after the last acknowledged client_seq, 50 at a time; a resend is stored once (event_id)
+function flush(){if(!API)return Promise.resolve();if(sending)return sending;
+ sending=(async()=>{try{for(;;){const r=run(),b=(S().events||[]).filter(e=>e.client_seq>(r.sent||0)).slice(0,50);if(!b.length)break;
+  const res=await apiPost("/v1/measure/events",{events:b});if((res.rejected||[]).length)console.warn("events rejected",res.rejected);
+  r.sent=b[b.length-1].client_seq;G.save()}}finally{sending=null}})();return sending}
+// a retry resends every event first (the server stores each event_id once), so lost events get filled in
+function completeRun(resend){if(resend)run().sent=0;flush().then(()=>apiPost(`/v1/measure/attempts/${encodeURIComponent(run().attempt_id)}/complete`,{})).then(showProfile,e=>
+ openSheet(`<h3>Couldn't score this run</h3><p class="hint">${esc(String(e.message||e).slice(0,200))}</p><div class="btns"><button class="ghost" data-x type="button">Close</button><button class="go" data-retry type="button">Try again</button></div>`,
+  el=>{el.querySelector("[data-x]").onclick=closeSheet;el.querySelector("[data-retry]").onclick=()=>{closeSheet();completeRun(true)}}))}
+function showProfile(res){const by=(((res||{}).profile||{}).traits||{}).by_trait||{};
+ openSheet(`<h3>Your money profile</h3><p class="hint">Worked out on the server from the choices you made.</p>${Object.entries(by).sort().map(([t,v])=>`<div class="kv"><span>${esc(t)}</span><span>${v.score==null?"not enough to say yet":Math.round(v.score)+(v.band?" · "+esc(v.band):"")}</span></div>`).join("")||"<p>Not enough decisions to score yet.</p>"}
+ <div class="btns"><button class="go" data-x type="button">Close</button></div>`,el=>{el.querySelector("[data-x]").onclick=closeSheet})}
 function optionId(n,c){const i=(n.choices||[]).indexOf(c);return c.id||`o${i}`}
 const CP={node:null,at:0,gateAt:0,walk0:0};
 function presentChoices(n){const s=S();if(CP.node===s.node)return;CP.node=s.node;CP.at=performance.now();

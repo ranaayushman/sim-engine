@@ -13,8 +13,8 @@
                {"credit":N,"label":".."} {"schedule":"eventId"} {"cancel":"eventId"} {"say":[[speaker,text]..]}
                {"tag":"PL.obligation","note":".."} {"if":cond,"then":[..],"else":[..]}
                {"settle":"promise_d3","status":"kept","evidence":[{"tag":"FT.adherence","score":1}]}  (a timed outcome)
-   Evidence:   {"tag":"VE.terms","score":1,"if":cond}: "if" is optional; the server evaluates it from the
-               facts reported with the choice (facts() below), so state- and panel-dependent scores work
+   Evidence:   {"tag":"VE.terms","score":1,"if":cond}: "if" is optional; the server evaluates it by replaying
+               the run. build.py strips evidence from the player's copy; facts() reports the whole state
 */
 const P=window.STORY;
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
@@ -64,12 +64,8 @@ function run(effects){for(const e of effects||[]){
 
 /* ---------- facts: the state an option's scoring conditions read, reported with the choice so the
    server can evaluate the story's conditions itself (the client reports facts, never scores) ---------- */
-function refs(c,o){if(c==null)return o;if(typeof c==="string"){o.v.add(c);return o}["all","any"].forEach(k=>(c[k]||[]).forEach(x=>refs(x,o)));if(c.not)refs(c.not,o);
- if(c.seen)o.p.add(c.seen);if(c.var!==undefined)o.v.add(c.var);["eq","ne","gt","gte","lt","lte"].forEach(k=>nrefs(c[k],o));return o}
-function nrefs(x,o){if(x==null||typeof x!=="object")return;if(x.var!==undefined)o.v.add(x.var);["add","sub","min","max","mul"].forEach(k=>(x[k]||[]).forEach(y=>nrefs(y,o)))}
-function facts(sid,oid){const sc=P.scenes[sid];if(!sc)return null;const c=(sc.choices||[]).find(x=>x.id===oid)||{};const o={v:new Set(["bal"]),p:new Set()};
- (c.evidence||[]).concat(sc.evidence_after||[]).forEach(r=>refs(r.if,o));const vars={};o.v.forEach(k=>{if(!k.startsWith("seen."))vars[k]=get(k)});
- return {vars,panels:[...o.p].filter(id=>S.f["p_"+id])}}
+function facts(sid,oid){if(!P.scenes[sid])return null;const vars={bal:S.bal,day:S.d,nonSpent:get("nonSpent")},panels=[];
+ for(const [k,v] of Object.entries(S.f)){if(k.startsWith("p_")){if(v)panels.push(k.slice(2))}else vars[k]=v}return {vars,panels}}
 
 /* ---------- scheduler: story events that fire when the clock passes them ---------- */
 const EVT=Object.fromEntries((P.schedule||[]).map(e=>[e.id,e]));

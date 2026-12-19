@@ -1,18 +1,19 @@
 {
  "story": "laptop_refund",
- "content_version": "laptop-fund-0.1",
+ "content_version": "laptop-fund-0.3",
  "alpha_engine": "0.2.0",
  "engine_version": "2.0",
- "runs": 17,
+ "runs": 10,
  "static": {
   "scenes": 14,
   "decision_scenes": 14,
-  "options": 40,
+  "options": 41,
   "scored_options": 36,
   "unscored_options": [
    "s2.tut_yes",
    "s2.tut_no",
    "s4.con_have",
+   "s8.din_skip",
    "s11.buy_done"
   ],
   "tags_used": [
@@ -50,54 +51,35 @@
   "backend_catalog_errors": []
  },
  "contract": {
-  "raw_events": 1663,
-  "raw_rejected_events": 1663,
-  "raw_rejection_reasons": {
-   "source: enum": 1663,
-   "venue: literal_error": 1663,
-   "event_type: enum": 1464,
-   "payload: value_error": 199
-  },
-  "our_event_types_not_in_alpha_allowlist": [
-   "avatar_chosen",
-   "choice_presented",
-   "episode_reflection",
-   "episode_started",
-   "money_received",
-   "morning_check",
-   "object_inspected",
-   "option_chosen",
-   "run_completed",
-   "run_started",
-   "scene_entered",
-   "scheduled_event",
-   "tag_observed"
-  ],
-  "adapted_valid": 777,
+  "raw_events": 954,
+  "raw_rejected_events": 0,
+  "raw_rejection_reasons": {},
+  "our_event_types_not_in_alpha_allowlist": [],
+  "adapted_valid": 437,
   "adapted_invalid": [],
   "unmapped_types": {
-   "avatar_chosen": 17,
-   "scene_entered": 238,
-   "episode_started": 51,
-   "morning_check": 171,
-   "tag_observed": 273,
-   "scheduled_event": 96,
-   "object_inspected": 23,
-   "choice_presented(non-story screen)": 17
+   "choice_presented(non-story screen)": 10,
+   "avatar_chosen (telemetry)": 10,
+   "scene_entered (telemetry)": 140,
+   "episode_started (telemetry)": 30,
+   "morning_check (telemetry)": 99,
+   "tag_observed (telemetry)": 158,
+   "scheduled_event (telemetry)": 56,
+   "object_inspected (telemetry)": 14
   }
  },
  "coverage": {
-  "options_total": 40,
-  "options_played": 39,
+  "options_total": 41,
+  "options_played": 38,
   "options_never_played": [
-   "s11.buy_pot"
+   "s8.din_skip",
+   "s11.buy_pot",
+   "s11.buy_mix"
   ],
   "decision_scenes_reached": 14,
   "endings": {
-   "bought_emi": 10,
-   "not_yet": 4,
-   "bought_tight": 2,
-   "bought_with_cushion": 1
+   "bought_emi": 7,
+   "not_yet": 3
   },
   "endings_defined": [
    "bought_with_cushion",
@@ -107,10 +89,10 @@
   ]
  },
  "agreement": {
-  "note": "spec = independent recompute; repo = engine/tools/score.py",
+  "note": "backend = the completion endpoint (replay.js + score_replay); alpha = AlphaEngine run_replay_pipeline on the same replay; spec = independent recompute; runtime = [+1]/[0]/[-1] tag notes; repo = engine/tools/score.py",
   "spec_vs_backend": {
-   "trait_rows": 102,
-   "identical_net_and_chances": 86,
+   "trait_rows": 60,
+   "identical_net_and_chances": 50,
    "examples": [
     {
      "run": 0,
@@ -120,8 +102,8 @@
       5
      ],
      "backend": [
-      -1,
-      5
+      1,
+      3
      ]
     },
     {
@@ -132,8 +114,8 @@
       5
      ],
      "backend": [
-      -1,
-      5
+      0,
+      2
      ]
     },
     {
@@ -144,8 +126,8 @@
       5
      ],
      "backend": [
-      -1,
-      5
+      1,
+      3
      ]
     },
     {
@@ -156,8 +138,8 @@
       5
      ],
      "backend": [
-      -1,
-      5
+      2,
+      4
      ]
     },
     {
@@ -168,8 +150,8 @@
       5
      ],
      "backend": [
-      -1,
-      5
+      4,
+      4
      ]
     },
     {
@@ -180,15 +162,15 @@
       5
      ],
      "backend": [
-      -1,
-      5
+      1,
+      3
      ]
     }
    ]
   },
   "spec_vs_alpha": {
-   "trait_rows": 102,
-   "identical_net_and_chances": 95,
+   "trait_rows": 60,
+   "identical_net_and_chances": 50,
    "examples": [
     {
      "run": 0,
@@ -198,153 +180,80 @@
       5
      ],
      "alpha": [
-      2,
-      5
-     ]
-    },
-    {
-     "run": 2,
-     "trait": "VE",
-     "spec": [
       1,
-      5
-     ],
-     "alpha": [
-      2,
-      5
-     ]
-    },
-    {
-     "run": 8,
-     "trait": "VE",
-     "spec": [
-      0,
-      5
-     ],
-     "alpha": [
-      1,
-      5
-     ]
-    },
-    {
-     "run": 9,
-     "trait": "VE",
-     "spec": [
-      2,
-      5
-     ],
-     "alpha": [
-      3,
-      5
-     ]
-    },
-    {
-     "run": 10,
-     "trait": "VE",
-     "spec": [
-      2,
-      5
-     ],
-     "alpha": [
-      3,
-      5
-     ]
-    },
-    {
-     "run": 11,
-     "trait": "VE",
-     "spec": [
-      4,
-      5
-     ],
-     "alpha": [
-      5,
-      5
-     ]
-    }
-   ]
-  },
-  "backend_vs_alpha": {
-   "trait_rows": 102,
-   "identical_net_and_chances": 86,
-   "examples": [
-    {
-     "run": 0,
-     "trait": "VE",
-     "backend": [
-      -1,
-      5
-     ],
-     "alpha": [
-      2,
-      5
+      3
      ]
     },
     {
      "run": 1,
      "trait": "VE",
-     "backend": [
-      -1,
+     "spec": [
+      0,
       5
      ],
      "alpha": [
       0,
-      5
+      2
      ]
     },
     {
      "run": 2,
      "trait": "VE",
-     "backend": [
-      -1,
+     "spec": [
+      1,
       5
      ],
      "alpha": [
-      2,
-      5
+      1,
+      3
      ]
     },
     {
      "run": 3,
      "trait": "VE",
-     "backend": [
-      -1,
+     "spec": [
+      2,
       5
      ],
      "alpha": [
       2,
-      5
+      4
      ]
     },
     {
      "run": 4,
      "trait": "VE",
-     "backend": [
-      -1,
+     "spec": [
+      4,
       5
      ],
      "alpha": [
       4,
-      5
+      4
      ]
     },
     {
      "run": 5,
      "trait": "VE",
-     "backend": [
-      -1,
+     "spec": [
+      1,
       5
      ],
      "alpha": [
       1,
-      5
+      3
      ]
     }
    ]
   },
+  "backend_vs_alpha": {
+   "trait_rows": 60,
+   "identical_net_and_chances": 60,
+   "examples": []
+  },
   "spec_vs_repo_score_py": {
-   "trait_rows": 102,
-   "identical_net_and_chances": 59,
+   "trait_rows": 60,
+   "identical_net_and_chances": 33,
    "examples": [
     {
      "run": 0,
@@ -419,49 +328,420 @@
      ]
     }
    ]
+  },
+  "runtime_vs_spec": {
+   "trait_rows": 60,
+   "identical_net_and_chances": 0,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "PL",
+     "runtime": [
+      0,
+      0
+     ],
+     "spec": [
+      2,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "VE",
+     "runtime": [
+      0,
+      0
+     ],
+     "spec": [
+      1,
+      5
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "IC",
+     "runtime": [
+      0,
+      0
+     ],
+     "spec": [
+      0,
+      4
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "RJ",
+     "runtime": [
+      0,
+      0
+     ],
+     "spec": [
+      0,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "FT",
+     "runtime": [
+      0,
+      0
+     ],
+     "spec": [
+      -1,
+      2
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "AD",
+     "runtime": [
+      0,
+      0
+     ],
+     "spec": [
+      -1,
+      2
+     ]
+    }
+   ]
+  },
+  "runtime_vs_backend": {
+   "trait_rows": 60,
+   "identical_net_and_chances": 0,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "PL",
+     "runtime": [
+      0,
+      0
+     ],
+     "backend": [
+      2,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "VE",
+     "runtime": [
+      0,
+      0
+     ],
+     "backend": [
+      1,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "IC",
+     "runtime": [
+      0,
+      0
+     ],
+     "backend": [
+      0,
+      4
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "RJ",
+     "runtime": [
+      0,
+      0
+     ],
+     "backend": [
+      0,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "FT",
+     "runtime": [
+      0,
+      0
+     ],
+     "backend": [
+      -1,
+      2
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "AD",
+     "runtime": [
+      0,
+      0
+     ],
+     "backend": [
+      -1,
+      2
+     ]
+    }
+   ]
+  },
+  "runtime_vs_alpha": {
+   "trait_rows": 60,
+   "identical_net_and_chances": 0,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "PL",
+     "runtime": [
+      0,
+      0
+     ],
+     "alpha": [
+      2,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "VE",
+     "runtime": [
+      0,
+      0
+     ],
+     "alpha": [
+      1,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "IC",
+     "runtime": [
+      0,
+      0
+     ],
+     "alpha": [
+      0,
+      4
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "RJ",
+     "runtime": [
+      0,
+      0
+     ],
+     "alpha": [
+      0,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "FT",
+     "runtime": [
+      0,
+      0
+     ],
+     "alpha": [
+      -1,
+      2
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "AD",
+     "runtime": [
+      0,
+      0
+     ],
+     "alpha": [
+      -1,
+      2
+     ]
+    }
+   ]
+  },
+  "runtime_vs_facts": {
+   "trait_rows": 60,
+   "identical_net_and_chances": 0,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "PL",
+     "runtime": [
+      0,
+      0
+     ],
+     "facts": [
+      2,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "VE",
+     "runtime": [
+      0,
+      0
+     ],
+     "facts": [
+      1,
+      5
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "IC",
+     "runtime": [
+      0,
+      0
+     ],
+     "facts": [
+      0,
+      4
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "RJ",
+     "runtime": [
+      0,
+      0
+     ],
+     "facts": [
+      0,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "FT",
+     "runtime": [
+      0,
+      0
+     ],
+     "facts": [
+      -1,
+      2
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "AD",
+     "runtime": [
+      0,
+      0
+     ],
+     "facts": [
+      -1,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ "tag_agreement": {
+  "runtime_vs_facts": {
+   "AD.learning": "0/10",
+   "AD.revision": "0/10",
+   "AD.sunk_cost": "5/10",
+   "FT.adherence": "5/10",
+   "FT.rule": "0/10",
+   "IC.delay": "3/10",
+   "IC.offer": "0/10",
+   "IC.restraint": "0/10",
+   "IC.status": "3/10",
+   "PL.allocation": "0/10",
+   "PL.future_income": "5/10",
+   "PL.liquidity": "0/10",
+   "PL.obligation": "0/10",
+   "RJ.affordability": "0/10",
+   "RJ.leverage": "0/10",
+   "VE.cost": "0/10",
+   "VE.investigate": "0/10",
+   "VE.terms": "0/10"
+  },
+  "runtime_vs_backend": {
+   "AD.learning": "0/10",
+   "AD.revision": "0/10",
+   "AD.sunk_cost": "5/10",
+   "FT.adherence": "5/10",
+   "FT.rule": "0/10",
+   "IC.delay": "3/10",
+   "IC.offer": "0/10",
+   "IC.restraint": "0/10",
+   "IC.status": "3/10",
+   "PL.allocation": "0/10",
+   "PL.future_income": "5/10",
+   "PL.liquidity": "0/10",
+   "PL.obligation": "0/10",
+   "RJ.affordability": "0/10",
+   "RJ.leverage": "0/10",
+   "VE.cost": "6/10",
+   "VE.investigate": "1/10",
+   "VE.terms": "0/10"
+  },
+  "runtime_vs_alpha": {
+   "AD.learning": "0/10",
+   "AD.revision": "0/10",
+   "AD.sunk_cost": "5/10",
+   "FT.adherence": "5/10",
+   "FT.rule": "0/10",
+   "IC.delay": "3/10",
+   "IC.offer": "0/10",
+   "IC.restraint": "0/10",
+   "IC.status": "3/10",
+   "PL.allocation": "0/10",
+   "PL.future_income": "5/10",
+   "PL.liquidity": "0/10",
+   "PL.obligation": "0/10",
+   "RJ.affordability": "0/10",
+   "RJ.leverage": "0/10",
+   "VE.cost": "6/10",
+   "VE.investigate": "1/10",
+   "VE.terms": "0/10"
+  },
+  "runtime_vs_spec": {
+   "AD.learning": "0/10",
+   "AD.revision": "0/10",
+   "AD.sunk_cost": "5/10",
+   "FT.adherence": "5/10",
+   "FT.rule": "0/10",
+   "IC.delay": "3/10",
+   "IC.offer": "0/10",
+   "IC.restraint": "0/10",
+   "IC.status": "3/10",
+   "PL.allocation": "0/10",
+   "PL.future_income": "5/10",
+   "PL.liquidity": "0/10",
+   "PL.obligation": "0/10",
+   "RJ.affordability": "0/10",
+   "RJ.leverage": "0/10",
+   "VE.cost": "0/10",
+   "VE.investigate": "0/10",
+   "VE.terms": "0/10"
   }
  },
  "backend_skipped_rules": [],
  "runs_detail": [
   {
-   "run": 0,
-   "avatar": "m",
-   "ending": "bought_emi",
-   "balance": 661,
-   "decisions": 12,
-   "presented": 12,
-   "events": 88,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 5,
-   "credits": 1,
-   "spec": {
+   "alpha": {
     "tags": {
-     "FT.rule": {
+     "AD.learning": {
       "net": 0,
       "chances": 1
      },
-     "IC.status": {
+     "AD.revision": {
       "net": -1,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
+     "FT.adherence": {
       "net": -1,
-      "chances": 2
+      "chances": 1
      },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
+     "FT.rule": {
       "net": 0,
       "chances": 1
      },
@@ -469,25 +749,128 @@
       "net": 0,
       "chances": 1
      },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
      "IC.restraint": {
       "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
       "chances": 1
      },
      "PL.allocation": {
       "net": 1,
       "chances": 1
      },
-     "VE.cost": {
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
       "net": 1,
       "chances": 1
      },
-     "AD.revision": {
-      "net": -1,
+     "RJ.affordability": {
+      "net": 0,
       "chances": 1
      },
      "RJ.leverage": {
       "net": 0,
       "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   },
+   "run": 0,
+   "avatar": "m",
+   "ending": "bought_emi",
+   "balance": 661,
+   "decisions": 12,
+   "presented": 12,
+   "events": 87,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 5,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 1,
+      "chances": 1
      },
      "RJ.affordability": {
       "net": 0,
@@ -497,9 +880,41 @@
       "net": -1,
       "chances": 1
      },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
       "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
      }
     },
     "traits": {
@@ -641,16 +1056,32 @@
    },
    "backend": {
     "tags": {
-     "IC.delay": {
+     "AD.learning": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
       "net": 0,
       "chances": 1
      },
      "IC.offer": {
       "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
       "chances": 1
      },
      "IC.status": {
@@ -661,25 +1092,13 @@
       "net": 1,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
      "PL.liquidity": {
       "net": 0,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
+     "PL.obligation": {
+      "net": 1,
       "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 0,
@@ -689,20 +1108,16 @@
       "net": 0,
       "chances": 2
      },
-     "FT.adherence": {
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
       "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
       "chances": 1
      }
     },
@@ -710,50 +1125,199 @@
      "IC": {
       "net": 0,
       "chances": 4,
-      "score": 50.0,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": 2,
       "chances": 3,
-      "score": 83.3,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 0,
       "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 5,
+      "score": 60.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 4,
       "score": 50.0,
-      "band": "steady",
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
       "enough": false
      },
      "FT": {
       "net": -1,
       "chances": 2,
       "score": 25.0,
-      "band": "low",
       "enough": false
      },
      "AD": {
       "net": -1,
       "chances": 2,
       "score": 25.0,
-      "band": "low",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "6044ff07-3151-420f-b013-50bb6d100f88",
-   "person": "410f1da8-d70c-56da-98f7-c0b67ae14a5f",
+   "attempt_id": "68f68f34-d56c-4fdb-b8ac-1aa958a16634",
+   "person": "410f1da8-d70c-56da-98f7-c0b67ae14a5f"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -761,15 +1325,15 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": -1,
+      "net": 0,
       "chances": 1
      },
-     "FT.adherence": {
-      "net": -1,
+     "AD.sunk_cost": {
+      "net": 1,
       "chances": 1
      },
      "FT.rule": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "IC.delay": {
@@ -777,23 +1341,27 @@
       "chances": 1
      },
      "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
       "net": -1,
       "chances": 1
      },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
      "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
       "net": 1,
       "chances": 1
      },
      "PL.liquidity": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "PL.obligation": {
@@ -801,73 +1369,67 @@
       "chances": 1
      },
      "RJ.affordability": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "RJ.leverage": {
-      "net": 0,
-      "chances": 2
-     },
-     "VE.cost": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "VE.investigate": {
       "net": 1,
-      "chances": 2
+      "chances": 1
      },
      "VE.terms": {
-      "net": 0,
-      "chances": 2
+      "net": -1,
+      "chances": 1
      }
     },
     "traits": {
      "IC": {
-      "net": 0,
+      "net": -2,
       "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "PL": {
-      "net": 2,
-      "chances": 3,
+      "net": 3,
+      "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "VE": {
-      "net": 2,
-      "chances": 5,
-      "score": 70.0,
-      "band": "strong",
-      "enough": true
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
      },
      "RJ": {
       "net": 0,
-      "chances": 3,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "FT": {
-      "net": -1,
-      "chances": 2,
+      "net": 1,
+      "chances": 1,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "AD": {
-      "net": -1,
-      "chances": 2,
+      "net": 1,
+      "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 1,
    "avatar": "f",
    "ending": "bought_emi",
@@ -881,15 +1443,35 @@
    "credits": 6,
    "spec": {
     "tags": {
-     "FT.rule": {
-      "net": 1,
+     "AD.revision": {
+      "net": 0,
       "chances": 1
      },
      "IC.status": {
       "net": 0,
       "chances": 1
      },
-     "PL.obligation": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
       "net": 1,
       "chances": 1
      },
@@ -897,56 +1479,36 @@
       "net": -1,
       "chances": 1
      },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
      "AD.sunk_cost": {
       "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 0,
       "chances": 1
      },
      "IC.restraint": {
       "net": -1,
       "chances": 1
      },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
      "VE.cost": {
       "net": 0,
       "chances": 1
      },
-     "AD.revision": {
-      "net": 0,
+     "PL.future_income": {
+      "net": 1,
       "chances": 1
      },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.affordability": {
+     "PL.obligation": {
       "net": 1,
       "chances": 1
      },
      "AD.learning": {
       "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -1093,15 +1655,31 @@
    },
    "backend": {
     "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
      "IC.delay": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "IC.offer": {
       "net": -1,
       "chances": 1
      },
-     "IC.offer": {
+     "IC.restraint": {
       "net": -1,
       "chances": 1
      },
@@ -1113,10 +1691,6 @@
       "net": 0,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
      "PL.future_income": {
       "net": 1,
       "chances": 1
@@ -1125,17 +1699,9 @@
       "net": 1,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
+     "PL.obligation": {
+      "net": 1,
       "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 1,
@@ -1145,20 +1711,12 @@
       "net": -1,
       "chances": 1
      },
-     "FT.rule": {
+     "VE.investigate": {
       "net": 1,
       "chances": 1
      },
-     "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
+     "VE.terms": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -1166,50 +1724,203 @@
      "IC": {
       "net": -2,
       "chances": 4,
-      "score": 25.0,
-      "band": "low",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": 3,
       "chances": 4,
-      "score": 87.5,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 0,
       "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 1,
+      "chances": 1,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 5,
       "score": 50.0,
-      "band": "steady",
+      "enough": true
+     },
+     "IC": {
+      "net": -2,
+      "chances": 4,
+      "score": 25.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
       "enough": false
      },
      "FT": {
       "net": 1,
       "chances": 1,
       "score": 100.0,
-      "band": "strong",
       "enough": false
      },
      "AD": {
       "net": 1,
       "chances": 3,
       "score": 66.7,
-      "band": "strong",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "b3d81d75-15ca-459c-aaa6-0ca970a530da",
-   "person": "a9df5595-5fef-57ad-914f-4fcd78ad8a1e",
+   "attempt_id": "e395e9c5-b60e-4a73-bb11-2f9c4cad7b06",
+   "person": "a9df5595-5fef-57ad-914f-4fcd78ad8a1e"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -1217,19 +1928,19 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "AD.sunk_cost": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "FT.rule": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "IC.delay": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "IC.offer": {
@@ -1237,7 +1948,7 @@
       "chances": 1
      },
      "IC.restraint": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "IC.status": {
@@ -1245,123 +1956,22 @@
       "chances": 1
      },
      "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "PL.liquidity": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "PL.obligation": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "RJ.affordability": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": -2,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 3,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 0,
-      "chances": 5,
-      "score": 50.0,
-      "band": "mixed",
-      "enough": true
-     },
-     "RJ": {
-      "net": 0,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 2,
-   "avatar": "m",
-   "ending": "bought_emi",
-   "balance": 9124,
-   "decisions": 13,
-   "presented": 13,
-   "events": 97,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 7,
-   "credits": 2,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "AD.sunk_cost": {
       "net": -1,
       "chances": 1
      },
@@ -1369,7 +1979,74 @@
       "net": 2,
       "chances": 2
      },
-     "PL.liquidity": {
+     "VE.terms": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": -2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "RJ": {
+      "net": -2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 1,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   },
+   "run": 2,
+   "avatar": "m",
+   "ending": "bought_emi",
+   "balance": 9124,
+   "decisions": 13,
+   "presented": 13,
+   "events": 98,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 7,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
       "net": 0,
       "chances": 1
      },
@@ -1377,23 +2054,11 @@
       "net": 1,
       "chances": 1
      },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
+     "FT.rule": {
       "net": 0,
       "chances": 1
      },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
+     "PL.allocation": {
       "net": -1,
       "chances": 1
      },
@@ -1401,8 +2066,44 @@
       "net": -1,
       "chances": 1
      },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -1541,55 +2242,7 @@
    },
    "backend": {
     "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
+     "AD.learning": {
       "net": 0,
       "chances": 1
      },
@@ -1601,8 +2254,52 @@
       "net": -1,
       "chances": 1
      },
-     "AD.learning": {
+     "FT.rule": {
       "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.terms": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -1610,50 +2307,199 @@
      "IC": {
       "net": 1,
       "chances": 4,
-      "score": 62.5,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": -2,
       "chances": 3,
-      "score": 16.7,
-      "band": "low",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": -2,
       "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 0,
+      "chances": 1,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 5,
+      "score": 60.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     },
+     "RJ": {
+      "net": -2,
+      "chances": 2,
       "score": 0.0,
-      "band": "low",
       "enough": false
      },
      "FT": {
       "net": 0,
       "chances": 1,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      },
      "AD": {
       "net": 0,
       "chances": 3,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "34e0b43d-712d-4e38-8a2b-d306ddac54d3",
-   "person": "9e8c5f04-1cd2-56bb-943e-2d5375f9078f",
+   "attempt_id": "cc70cd75-dc3c-48ce-8293-d9c196c5cb04",
+   "person": "9e8c5f04-1cd2-56bb-943e-2d5375f9078f"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -1664,31 +2510,27 @@
       "net": 1,
       "chances": 1
      },
-     "AD.sunk_cost": {
-      "net": -1,
+     "FT.adherence": {
+      "net": 0,
       "chances": 1
      },
      "FT.rule": {
       "net": 0,
       "chances": 1
      },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
      "IC.offer": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
       "net": 0,
       "chances": 1
      },
      "PL.allocation": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.future_income": {
       "net": -1,
       "chances": 1
      },
@@ -1697,20 +2539,16 @@
       "chances": 1
      },
      "PL.obligation": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "RJ.affordability": {
-      "net": -1,
+      "net": 0,
       "chances": 1
      },
      "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
+      "net": 1,
+      "chances": 2
      },
      "VE.investigate": {
       "net": 2,
@@ -1724,110 +2562,72 @@
     "traits": {
      "IC": {
       "net": 1,
-      "chances": 4,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "PL": {
-      "net": -2,
-      "chances": 3,
+      "net": -1,
+      "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "VE": {
       "net": 2,
-      "chances": 5,
-      "score": 70.0,
-      "band": "strong",
-      "enough": true
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
      },
      "RJ": {
-      "net": -2,
-      "chances": 2,
+      "net": 1,
+      "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "FT": {
       "net": 0,
-      "chances": 1,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "AD": {
-      "net": 0,
-      "chances": 3,
+      "net": 1,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 3,
    "avatar": "f",
    "ending": "not_yet",
    "balance": 27360,
    "decisions": 13,
    "presented": 13,
-   "events": 97,
+   "events": 96,
    "problems": [],
    "ledger_ok": true,
    "payments": 5,
    "credits": 4,
    "spec": {
     "tags": {
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
      "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 0,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.restraint": {
       "net": 0,
       "chances": 1
      },
      "PL.allocation": {
       "net": -1,
       "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 0,
@@ -1837,9 +2637,45 @@
       "net": 0,
       "chances": 1
      },
+     "VE.terms": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
       "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
      }
     },
     "traits": {
@@ -1977,7 +2813,19 @@
    },
    "backend": {
     "tags": {
-     "IC.restraint": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
       "net": 0,
       "chances": 1
      },
@@ -1985,12 +2833,12 @@
       "net": 1,
       "chances": 1
      },
-     "PL.allocation": {
-      "net": -1,
+     "IC.restraint": {
+      "net": 0,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
+     "PL.allocation": {
+      "net": -1,
       "chances": 1
      },
      "PL.future_income": {
@@ -2001,17 +2849,9 @@
       "net": 0,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
+     "PL.obligation": {
+      "net": 1,
       "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 0,
@@ -2021,71 +2861,208 @@
       "net": 1,
       "chances": 2
      },
-     "FT.adherence": {
-      "net": 0,
-      "chances": 1
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
      },
-     "FT.rule": {
+     "VE.terms": {
       "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
+      "chances": 2
      }
     },
     "traits": {
      "IC": {
       "net": 1,
       "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": -1,
       "chances": 4,
-      "score": 37.5,
-      "band": "developing",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 2,
+      "chances": 4,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 1,
       "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": 1,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 5,
+      "score": 70.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
       "score": 66.7,
-      "band": "strong",
       "enough": false
      },
      "FT": {
       "net": 0,
       "chances": 2,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      },
      "AD": {
       "net": 1,
       "chances": 2,
       "score": 75.0,
-      "band": "strong",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "e2d70fd8-33c1-4ba4-90eb-0f631dd2b46e",
-   "person": "714892ac-3c13-5cc6-afb2-8ad9f774e882",
+   "attempt_id": "516c385b-9bc3-4d7c-b93b-5d8d1590517f",
+   "person": "714892ac-3c13-5cc6-afb2-8ad9f774e882"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -2093,7 +3070,11 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": 1,
+      "net": 0,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": -1,
       "chances": 1
      },
      "FT.adherence": {
@@ -2105,15 +3086,15 @@
       "chances": 1
      },
      "IC.offer": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "IC.restraint": {
-      "net": 0,
+      "net": -1,
       "chances": 1
      },
      "PL.allocation": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "PL.future_income": {
@@ -2121,7 +3102,7 @@
       "chances": 1
      },
      "PL.liquidity": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "PL.obligation": {
@@ -2129,7 +3110,7 @@
       "chances": 1
      },
      "RJ.affordability": {
-      "net": 0,
+      "net": -1,
       "chances": 1
      },
      "RJ.leverage": {
@@ -2137,42 +3118,42 @@
       "chances": 2
      },
      "VE.cost": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "VE.investigate": {
-      "net": 2,
-      "chances": 2
+      "net": 1,
+      "chances": 1
      },
      "VE.terms": {
-      "net": 0,
+      "net": 2,
       "chances": 2
      }
     },
     "traits": {
      "IC": {
-      "net": 1,
+      "net": -2,
       "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "PL": {
-      "net": -1,
+      "net": 2,
       "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "VE": {
-      "net": 2,
-      "chances": 5,
-      "score": 70.0,
-      "band": "strong",
-      "enough": true
+      "net": 4,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
      },
      "RJ": {
-      "net": 1,
+      "net": 0,
       "chances": 3,
       "score": null,
       "band": "not_enough",
@@ -2186,16 +3167,14 @@
       "enough": false
      },
      "AD": {
-      "net": 1,
-      "chances": 2,
+      "net": -1,
+      "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 4,
    "avatar": "m",
    "ending": "not_yet",
@@ -2209,57 +3188,17 @@
    "credits": 6,
    "spec": {
     "tags": {
-     "FT.rule": {
+     "AD.revision": {
       "net": 0,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
+     "FT.rule": {
+      "net": 0,
       "chances": 1
      },
      "PL.allocation": {
       "net": 1,
       "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": -1,
@@ -2269,9 +3208,49 @@
       "net": 0,
       "chances": 1
      },
+     "VE.terms": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
       "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
      }
     },
     "traits": {
@@ -2417,55 +3396,7 @@
    },
    "backend": {
     "tags": {
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 2
-     },
-     "FT.adherence": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.rule": {
+     "AD.learning": {
       "net": 0,
       "chances": 1
      },
@@ -2477,59 +3408,256 @@
       "net": -1,
       "chances": 1
      },
-     "AD.learning": {
+     "FT.adherence": {
       "net": 0,
       "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 2,
+      "chances": 2
      }
     },
     "traits": {
      "IC": {
       "net": -2,
       "chances": 2,
-      "score": 0.0,
-      "band": "low",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": 2,
       "chances": 4,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 4,
+      "chances": 4,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 0,
       "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 2,
+      "chances": 4,
+      "score": 75.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 5,
+      "score": 90.0,
+      "enough": true
+     },
+     "IC": {
+      "net": -2,
+      "chances": 2,
+      "score": 0.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      },
      "FT": {
       "net": 0,
       "chances": 2,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      },
      "AD": {
       "net": -1,
       "chances": 3,
       "score": 33.3,
-      "band": "low",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "5ffbe3e1-cbe9-4b33-9b90-eb7f752efd8a",
-   "person": "d9bcd60f-18c7-55ee-aa18-cd0435581515",
+   "attempt_id": "8fdbc9ec-14d5-46bd-9d06-41bcab530709",
+   "person": "d9bcd60f-18c7-55ee-aa18-cd0435581515"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -2537,151 +3665,121 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
       "net": -1,
       "chances": 1
      },
-     "FT.adherence": {
-      "net": 0,
+     "FT.rule": {
+      "net": 1,
       "chances": 1
      },
-     "FT.rule": {
+     "IC.delay": {
       "net": 0,
       "chances": 1
      },
      "IC.offer": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "IC.restraint": {
-      "net": -1,
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
       "chances": 1
      },
      "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": -1,
+      "net": 0,
       "chances": 1
      },
      "PL.liquidity": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
       "net": -1,
       "chances": 1
      },
-     "RJ.leverage": {
+     "RJ.affordability": {
       "net": 1,
-      "chances": 2
+      "chances": 1
      },
-     "VE.cost": {
-      "net": 1,
+     "RJ.leverage": {
+      "net": -1,
       "chances": 1
      },
      "VE.investigate": {
       "net": 1,
-      "chances": 2
+      "chances": 1
      },
      "VE.terms": {
-      "net": 2,
+      "net": 0,
       "chances": 2
      }
     },
     "traits": {
      "IC": {
-      "net": -2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
       "net": 2,
       "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
-     "VE": {
-      "net": 4,
-      "chances": 5,
-      "score": 90.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 0,
+     "PL": {
+      "net": -1,
       "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
-     "FT": {
+     "VE": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "RJ": {
       "net": 0,
       "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
+     "FT": {
+      "net": 1,
+      "chances": 1,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
      "AD": {
       "net": -1,
-      "chances": 3,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 5,
    "avatar": "f",
    "ending": "bought_emi",
    "balance": 12322,
    "decisions": 12,
    "presented": 12,
-   "events": 87,
+   "events": 88,
    "problems": [],
    "ledger_ok": true,
    "payments": 5,
    "credits": 2,
    "spec": {
     "tags": {
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
+     "AD.revision": {
       "net": -1,
       "chances": 1
      },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 0,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
+     "IC.status": {
       "net": 0,
       "chances": 1
      },
@@ -2689,7 +3787,7 @@
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "FT.rule": {
       "net": 1,
       "chances": 1
      },
@@ -2697,24 +3795,44 @@
       "net": 0,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
      "RJ.affordability": {
       "net": 1,
       "chances": 1
      },
+     "VE.terms": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -2853,15 +3971,27 @@
    },
    "backend": {
     "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
      "IC.delay": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "IC.offer": {
       "net": 1,
       "chances": 1
      },
-     "IC.offer": {
+     "IC.restraint": {
       "net": 1,
       "chances": 1
      },
@@ -2873,25 +4003,13 @@
       "net": 0,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
      "PL.liquidity": {
       "net": 0,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
+     "PL.obligation": {
       "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
+      "chances": 1
      },
      "RJ.affordability": {
       "net": 1,
@@ -2901,67 +4019,208 @@
       "net": -1,
       "chances": 1
      },
-     "FT.rule": {
+     "VE.investigate": {
       "net": 1,
       "chances": 1
      },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
+     "VE.terms": {
       "net": 0,
-      "chances": 1
+      "chances": 2
      }
     },
     "traits": {
      "IC": {
       "net": 2,
       "chances": 4,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": -1,
       "chances": 3,
-      "score": 33.3,
-      "band": "low",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 0,
       "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 1,
+      "chances": 1,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 5,
+      "score": 60.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 4,
+      "score": 75.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 2,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      },
      "FT": {
       "net": 1,
       "chances": 1,
       "score": 100.0,
-      "band": "strong",
       "enough": false
      },
      "AD": {
       "net": -1,
       "chances": 2,
       "score": 25.0,
-      "band": "low",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "bc864253-4730-49be-a515-2e754ca5de0a",
-   "person": "e0a07491-9d15-5151-a55c-08f009dc08d0",
+   "attempt_id": "4ee92ae8-c5f4-4bee-b80b-0e5dd061c873",
+   "person": "e0a07491-9d15-5151-a55c-08f009dc08d0"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -2969,11 +4228,15 @@
       "chances": 1
      },
      "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
       "net": -1,
       "chances": 1
      },
      "FT.rule": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "IC.delay": {
@@ -2985,15 +4248,15 @@
       "chances": 1
      },
      "IC.restraint": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "IC.status": {
-      "net": 0,
+      "net": -1,
       "chances": 1
      },
      "PL.allocation": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "PL.liquidity": {
@@ -3001,7 +4264,7 @@
       "chances": 1
      },
      "PL.obligation": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "RJ.affordability": {
@@ -3009,32 +4272,32 @@
       "chances": 1
      },
      "RJ.leverage": {
-      "net": -1,
-      "chances": 1
+      "net": 0,
+      "chances": 2
      },
      "VE.cost": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "VE.investigate": {
       "net": 1,
-      "chances": 2
+      "chances": 1
      },
      "VE.terms": {
-      "net": 0,
-      "chances": 2
+      "net": -1,
+      "chances": 1
      }
     },
     "traits": {
      "IC": {
-      "net": 2,
+      "net": 0,
       "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "PL": {
-      "net": -1,
+      "net": 2,
       "chances": 3,
       "score": null,
       "band": "not_enough",
@@ -3042,50 +4305,48 @@
      },
      "VE": {
       "net": 1,
-      "chances": 5,
-      "score": 60.0,
-      "band": "mixed",
-      "enough": true
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
      },
      "RJ": {
-      "net": 0,
-      "chances": 2,
+      "net": 1,
+      "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "FT": {
-      "net": 1,
-      "chances": 1,
+      "net": -1,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "AD": {
-      "net": -1,
+      "net": 0,
       "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 6,
    "avatar": "m",
    "ending": "bought_emi",
    "balance": 661,
    "decisions": 12,
    "presented": 12,
-   "events": 88,
+   "events": 87,
    "problems": [],
    "ledger_ok": true,
    "payments": 6,
    "credits": 2,
    "spec": {
     "tags": {
-     "FT.rule": {
+     "AD.revision": {
       "net": 0,
       "chances": 1
      },
@@ -3093,49 +4354,17 @@
       "net": -1,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
      "IC.delay": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "FT.rule": {
       "net": 0,
       "chances": 1
      },
      "PL.allocation": {
       "net": 1,
       "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 0,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 1,
@@ -3145,9 +4374,41 @@
       "net": -1,
       "chances": 1
      },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
       "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
      }
     },
     "traits": {
@@ -3289,16 +4550,32 @@
    },
    "backend": {
     "tags": {
-     "IC.delay": {
+     "AD.learning": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
       "net": 0,
       "chances": 1
      },
      "IC.offer": {
       "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
       "chances": 1
      },
      "IC.status": {
@@ -3309,25 +4586,13 @@
       "net": 1,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
      "PL.liquidity": {
       "net": 0,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
+     "PL.obligation": {
+      "net": 1,
       "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 1,
@@ -3337,20 +4602,16 @@
       "net": 0,
       "chances": 2
      },
-     "FT.adherence": {
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
       "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
       "chances": 1
      }
     },
@@ -3358,50 +4619,199 @@
      "IC": {
       "net": 0,
       "chances": 4,
-      "score": 50.0,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": 2,
       "chances": 3,
-      "score": 83.3,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 1,
       "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 5,
+      "score": 60.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
       "score": 66.7,
-      "band": "strong",
       "enough": false
      },
      "FT": {
       "net": -1,
       "chances": 2,
       "score": 25.0,
-      "band": "low",
       "enough": false
      },
      "AD": {
       "net": 0,
       "chances": 2,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "f43f98ee-3e50-4e84-86a9-9ce450f2debc",
-   "person": "a267f292-b534-5965-aabc-7d51ce0f1da6",
+   "attempt_id": "6348a29a-4676-4049-8ba4-bccd6e4d3f46",
+   "person": "a267f292-b534-5965-aabc-7d51ce0f1da6"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -3409,113 +4819,107 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.adherence": {
       "net": -1,
       "chances": 1
      },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.offer": {
+     "AD.sunk_cost": {
       "net": 1,
       "chances": 1
      },
-     "IC.restraint": {
-      "net": 0,
+     "FT.rule": {
+      "net": 1,
       "chances": 1
      },
-     "IC.status": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
       "net": -1,
       "chances": 1
      },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
      "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
       "net": 1,
       "chances": 1
      },
      "PL.liquidity": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "PL.obligation": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "RJ.affordability": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "RJ.leverage": {
-      "net": 0,
-      "chances": 2
-     },
-     "VE.cost": {
-      "net": 1,
+      "net": -1,
       "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
      },
      "VE.terms": {
       "net": -1,
-      "chances": 2
+      "chances": 1
      }
     },
     "traits": {
      "IC": {
-      "net": 0,
+      "net": 1,
       "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "PL": {
-      "net": 2,
-      "chances": 3,
+      "net": 1,
+      "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "VE": {
-      "net": 1,
-      "chances": 5,
-      "score": 60.0,
-      "band": "mixed",
-      "enough": true
+      "net": -1,
+      "chances": 1,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
      },
      "RJ": {
-      "net": 1,
-      "chances": 3,
+      "net": -2,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "FT": {
-      "net": -1,
-      "chances": 2,
+      "net": 1,
+      "chances": 1,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "AD": {
       "net": 0,
-      "chances": 2,
+      "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 7,
    "avatar": "f",
    "ending": "bought_emi",
@@ -3529,47 +4933,19 @@
    "credits": 6,
    "spec": {
     "tags": {
-     "FT.rule": {
-      "net": 1,
+     "AD.revision": {
+      "net": -1,
       "chances": 1
      },
      "IC.status": {
       "net": 0,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
      "IC.delay": {
       "net": 1,
       "chances": 1
      },
-     "IC.restraint": {
+     "FT.rule": {
       "net": 1,
       "chances": 1
      },
@@ -3577,24 +4953,52 @@
       "net": 0,
       "chances": 1
      },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
      "VE.cost": {
       "net": 0,
       "chances": 1
      },
-     "AD.revision": {
-      "net": -1,
+     "PL.future_income": {
+      "net": 1,
       "chances": 1
      },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.affordability": {
+     "PL.obligation": {
       "net": -1,
       "chances": 1
      },
      "AD.learning": {
       "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -3737,60 +5141,8 @@
    },
    "backend": {
     "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.status": {
+     "AD.learning": {
       "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
       "chances": 1
      },
      "AD.revision": {
@@ -3801,8 +5153,52 @@
       "net": 1,
       "chances": 1
      },
-     "AD.learning": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
       "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -3810,50 +5206,203 @@
      "IC": {
       "net": 1,
       "chances": 4,
-      "score": 62.5,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": 1,
       "chances": 4,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "VE": {
+      "net": -1,
+      "chances": 1,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "RJ": {
+      "net": -2,
+      "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 1,
+      "chances": 1,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 4,
       "score": 62.5,
-      "band": "steady",
       "enough": false
      },
      "VE": {
       "net": -1,
       "chances": 5,
       "score": 40.0,
-      "band": "developing",
       "enough": true
+     },
+     "IC": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
      },
      "RJ": {
       "net": -2,
       "chances": 2,
       "score": 0.0,
-      "band": "low",
       "enough": false
      },
      "FT": {
       "net": 1,
       "chances": 1,
       "score": 100.0,
-      "band": "strong",
       "enough": false
      },
      "AD": {
       "net": 0,
       "chances": 3,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "07943f7b-8310-4f95-836f-015730e895e3",
-   "person": "8290de49-93d5-55f4-9d88-ceeda373b288",
+   "attempt_id": "56ed42b5-1727-486b-a9a3-b56d22a2fe57",
+   "person": "8290de49-93d5-55f4-9d88-ceeda373b288"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -3861,7 +5410,7 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "AD.sunk_cost": {
@@ -3869,11 +5418,7 @@
       "chances": 1
      },
      "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "IC.offer": {
@@ -3881,159 +5426,109 @@
       "chances": 1
      },
      "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
+      "net": -1,
       "chances": 1
      },
      "PL.allocation": {
-      "net": 0,
+      "net": -1,
       "chances": 1
      },
      "PL.future_income": {
-      "net": 1,
+      "net": -1,
       "chances": 1
      },
      "PL.liquidity": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
      "PL.obligation": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "RJ.affordability": {
-      "net": -1,
+      "net": 0,
       "chances": 1
      },
      "RJ.leverage": {
       "net": -1,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
      "VE.investigate": {
-      "net": 0,
-      "chances": 2
+      "net": 1,
+      "chances": 1
      },
      "VE.terms": {
       "net": -1,
-      "chances": 2
+      "chances": 1
      }
     },
     "traits": {
      "IC": {
-      "net": 1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "mixed",
-      "enough": true
-     },
-     "RJ": {
       "net": -2,
       "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
      "FT": {
-      "net": 1,
+      "net": 0,
       "chances": 1,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "AD": {
-      "net": 0,
+      "net": 2,
       "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 8,
    "avatar": "m",
    "ending": "bought_emi",
    "balance": 15703,
    "decisions": 14,
    "presented": 14,
-   "events": 94,
+   "events": 95,
    "problems": [],
    "ledger_ok": true,
    "payments": 7,
    "credits": 4,
    "spec": {
     "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
      "AD.revision": {
       "net": 1,
       "chances": 1
      },
-     "RJ.leverage": {
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
       "net": -1,
       "chances": 1
      },
@@ -4041,8 +5536,48 @@
       "net": 0,
       "chances": 1
      },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -4181,51 +5716,7 @@
    },
    "backend": {
     "tags": {
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
+     "AD.learning": {
       "net": 0,
       "chances": 1
      },
@@ -4237,8 +5728,48 @@
       "net": 1,
       "chances": 1
      },
-     "AD.learning": {
+     "FT.rule": {
       "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
       "chances": 1
      }
     },
@@ -4246,50 +5777,195 @@
      "IC": {
       "net": -2,
       "chances": 2,
-      "score": 0.0,
-      "band": "low",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": -1,
       "chances": 4,
-      "score": 37.5,
-      "band": "developing",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": -1,
       "chances": 2,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "FT": {
+      "net": 0,
+      "chances": 1,
+      "score": null,
+      "band": null,
+      "enough": true
+     },
+     "AD": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": null,
+      "enough": true
+     }
+    },
+    "skipped": []
+   },
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
+    "tags": {
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.sunk_cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 5,
+      "score": 50.0,
+      "enough": true
+     },
+     "IC": {
+      "net": -2,
+      "chances": 2,
+      "score": 0.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 2,
       "score": 25.0,
-      "band": "low",
       "enough": false
      },
      "FT": {
       "net": 0,
       "chances": 1,
       "score": 50.0,
-      "band": "steady",
       "enough": false
      },
      "AD": {
       "net": 2,
       "chances": 3,
       "score": 83.3,
-      "band": "strong",
       "enough": false
      }
-    },
-    "skipped": []
+    }
    },
-   "attempt_id": "bc9eeeb2-073f-4617-ba8a-112f1223d62c",
-   "person": "01c97098-77fb-5dfc-89d1-3e062be5c9ec",
+   "attempt_id": "f5851a29-f895-4bb8-8915-1bcbdea615d5",
+   "person": "01c97098-77fb-5dfc-89d1-3e062be5c9ec"
+  },
+  {
    "alpha": {
     "tags": {
      "AD.learning": {
@@ -4297,56 +5973,60 @@
       "chances": 1
      },
      "AD.revision": {
-      "net": 1,
+      "net": 0,
       "chances": 1
      },
-     "AD.sunk_cost": {
-      "net": 1,
+     "FT.adherence": {
+      "net": 0,
       "chances": 1
      },
      "FT.rule": {
       "net": 0,
       "chances": 1
      },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
      "IC.offer": {
-      "net": -1,
+      "net": 1,
       "chances": 1
      },
      "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
       "net": -1,
       "chances": 1
      },
      "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
       "net": 1,
       "chances": 1
      },
-     "RJ.affordability": {
-      "net": 0,
+     "PL.liquidity": {
+      "net": 1,
       "chances": 1
      },
-     "RJ.leverage": {
+     "PL.obligation": {
       "net": -1,
       "chances": 1
      },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
+     },
      "VE.cost": {
-      "net": 0,
+      "net": 1,
       "chances": 1
      },
      "VE.investigate": {
       "net": 1,
-      "chances": 2
+      "chances": 1
      },
      "VE.terms": {
       "net": 0,
@@ -4355,51 +6035,49 @@
     },
     "traits": {
      "IC": {
-      "net": -2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": -1,
+      "net": 1,
       "chances": 4,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
-     "VE": {
+     "PL": {
       "net": 1,
-      "chances": 5,
-      "score": 60.0,
-      "band": "mixed",
-      "enough": true
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
      },
      "RJ": {
-      "net": -1,
-      "chances": 2,
+      "net": 2,
+      "chances": 3,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "FT": {
       "net": 0,
-      "chances": 1,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      },
      "AD": {
-      "net": 2,
-      "chances": 3,
+      "net": 0,
+      "chances": 2,
       "score": null,
       "band": "not_enough",
       "enough": false
      }
     }
-   }
-  },
-  {
+   },
    "run": 9,
    "avatar": "f",
    "ending": "not_yet",
@@ -4413,7 +6091,7 @@
    "credits": 3,
    "spec": {
     "tags": {
-     "FT.rule": {
+     "AD.revision": {
       "net": 0,
       "chances": 1
      },
@@ -4421,49 +6099,17 @@
       "net": -1,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 0,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
      "IC.delay": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
-      "net": 1,
+     "FT.rule": {
+      "net": 0,
       "chances": 1
      },
      "PL.allocation": {
       "net": 1,
       "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 2
      },
      "RJ.affordability": {
       "net": 1,
@@ -4473,9 +6119,41 @@
       "net": 0,
       "chances": 1
      },
+     "VE.terms": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.liquidity": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.restraint": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 1
+     },
      "AD.learning": {
       "net": 0,
       "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
      }
     },
     "traits": {
@@ -4617,15 +6295,31 @@
    },
    "backend": {
     "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
      "IC.delay": {
       "net": 0,
       "chances": 1
      },
-     "IC.restraint": {
+     "IC.offer": {
       "net": 1,
       "chances": 1
      },
-     "IC.offer": {
+     "IC.restraint": {
       "net": 1,
       "chances": 1
      },
@@ -4637,25 +6331,13 @@
       "net": 1,
       "chances": 1
      },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
      "PL.liquidity": {
       "net": 1,
       "chances": 1
      },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
+     "PL.obligation": {
       "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
+      "chances": 1
      },
      "RJ.affordability": {
       "net": 1,
@@ -4665,91 +6347,142 @@
       "net": 1,
       "chances": 2
      },
-     "FT.adherence": {
-      "net": 0,
+     "VE.cost": {
+      "net": 1,
       "chances": 1
      },
-     "FT.rule": {
-      "net": 0,
+     "VE.investigate": {
+      "net": 1,
       "chances": 1
      },
-     "AD.revision": {
+     "VE.terms": {
       "net": 0,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
+      "chances": 2
      }
     },
     "traits": {
      "IC": {
       "net": 1,
       "chances": 4,
-      "score": 62.5,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "PL": {
       "net": 1,
       "chances": 3,
-      "score": 66.7,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
+      "net": 2,
+      "chances": 4,
+      "score": null,
+      "band": null,
       "enough": true
      },
      "RJ": {
       "net": 2,
       "chances": 3,
-      "score": 83.3,
-      "band": "strong",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "FT": {
       "net": 0,
       "chances": 2,
-      "score": 50.0,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      },
      "AD": {
       "net": 0,
       "chances": 2,
-      "score": 50.0,
-      "band": "steady",
-      "enough": false
+      "score": null,
+      "band": null,
+      "enough": true
      }
     },
     "skipped": []
    },
-   "attempt_id": "6bbe5c3f-367b-48f6-8b64-64ebe453f1ba",
-   "person": "6aa4c429-2b17-5a01-92f5-4d12f30ed5c6",
-   "alpha": {
+   "runtime": {
+    "tags": {},
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 0,
+      "score": null,
+      "enough": false
+     }
+    }
+   },
+   "facts": {
     "tags": {
-     "AD.learning": {
+     "AD.revision": {
       "net": 0,
       "chances": 1
      },
-     "AD.revision": {
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.delay": {
       "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.allocation": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
       "chances": 1
      },
      "FT.adherence": {
       "net": 0,
       "chances": 1
      },
-     "FT.rule": {
+     "VE.terms": {
       "net": 0,
-      "chances": 1
+      "chances": 2
      },
-     "IC.delay": {
-      "net": 0,
+     "PL.liquidity": {
+      "net": 1,
       "chances": 1
      },
      "IC.offer": {
@@ -4760,166 +6493,25 @@
       "net": 1,
       "chances": 1
      },
-     "IC.status": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 2
-     },
      "VE.cost": {
       "net": 1,
       "chances": 1
      },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 0,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 1,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 5,
-      "score": 80.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 0,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": 0,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 10,
-   "avatar": "m",
-   "ending": "bought_emi",
-   "balance": 8364,
-   "decisions": 13,
-   "presented": 13,
-   "events": 98,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 8,
-   "credits": 2,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
      "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 1,
-      "chances": 2
-     },
-     "AD.sunk_cost": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.affordability": {
       "net": -1,
       "chances": 1
      },
      "AD.learning": {
       "net": 0,
       "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "RJ.leverage": {
+      "net": 1,
+      "chances": 2
      }
     },
     "traits": {
@@ -4936,1829 +6528,17 @@
       "enough": true
      },
      "IC": {
-      "net": -1,
-      "chances": 4,
-      "score": 37.5,
-      "enough": false
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": 0.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 0,
-      "chances": 3,
-      "score": 50.0,
-      "enough": false
-     }
-    }
-   },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 1,
-      "chances": 3,
-      "score": 66.7,
-      "enough": false
-     },
-     "VE": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
-     "IC": {
-      "net": -1,
-      "chances": 3,
-      "score": 33.3,
-      "enough": false
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": 0.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 0,
-      "chances": 3,
-      "score": 50.0,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": -1,
-      "chances": 4,
-      "score": 37.5,
-      "band": "developing",
-      "enough": false
-     },
-     "PL": {
-      "net": 1,
-      "chances": 3,
-      "score": 66.7,
-      "band": "strong",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": 0.0,
-      "band": "low",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "AD": {
-      "net": 0,
-      "chances": 3,
-      "score": 50.0,
-      "band": "steady",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "ae079775-6aa6-41aa-b77b-92464f90c7f3",
-   "person": "61caae5d-f893-5be7-a36e-fd27a7d98b0b",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": -1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 1,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 5,
-      "score": 80.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": 0,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 11,
-   "avatar": "f",
-   "ending": "bought_tight",
-   "balance": 500,
-   "decisions": 13,
-   "presented": 13,
-   "events": 98,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 4,
-   "credits": 4,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 1,
-      "chances": 4,
-      "score": 62.5,
-      "enough": false
-     },
-     "VE": {
-      "net": 4,
-      "chances": 5,
-      "score": 90.0,
-      "enough": true
-     },
-     "IC": {
       "net": 1,
       "chances": 4,
       "score": 62.5,
       "enough": false
      },
      "RJ": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     }
-    }
-   },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 1,
-      "chances": 4,
-      "score": 62.5,
-      "enough": false
-     },
-     "VE": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "IC": {
-      "net": 1,
-      "chances": 3,
-      "score": 66.7,
-      "enough": false
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 1,
-      "chances": 4,
-      "score": 62.5,
-      "band": "steady",
-      "enough": false
-     },
-     "PL": {
-      "net": 1,
-      "chances": 4,
-      "score": 62.5,
-      "band": "steady",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "band": "low",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "178a1aa3-6123-493e-affe-5b65d80a6d36",
-   "person": "092f8b81-6814-5134-b636-ff1f57031176",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 12,
-   "avatar": "m",
-   "ending": "bought_emi",
-   "balance": 302,
-   "decisions": 13,
-   "presented": 13,
-   "events": 99,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 7,
-   "credits": 2,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 1,
-      "chances": 2
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 0,
-      "chances": 3,
-      "score": 50.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 5,
-      "score": 80.0,
-      "enough": true
-     },
-     "IC": {
-      "net": -1,
-      "chances": 4,
-      "score": 37.5,
-      "enough": false
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 3,
-      "score": 66.7,
-      "enough": false
-     },
-     "FT": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 2,
-      "chances": 3,
-      "score": 83.3,
-      "enough": false
-     }
-    }
-   },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 0,
-      "chances": 2
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 0,
-      "chances": 3,
-      "score": 50.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 3,
-      "score": 100.0,
-      "enough": false
-     },
-     "IC": {
-      "net": -1,
-      "chances": 3,
-      "score": 33.3,
-      "enough": false
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 3,
-      "score": 66.7,
-      "enough": false
-     },
-     "FT": {
-      "net": -1,
-      "chances": 1,
-      "score": 0.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 2,
-      "chances": 3,
-      "score": 83.3,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 0,
-      "chances": 2
-     },
-     "FT.adherence": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": -1,
-      "chances": 4,
-      "score": 37.5,
-      "band": "developing",
-      "enough": false
-     },
-     "PL": {
-      "net": 0,
-      "chances": 3,
-      "score": 50.0,
-      "band": "steady",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 3,
-      "score": 66.7,
-      "band": "strong",
-      "enough": false
-     },
-     "FT": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "band": "low",
-      "enough": false
-     },
-     "AD": {
-      "net": 2,
-      "chances": 3,
-      "score": 83.3,
-      "band": "strong",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "c3ca359d-8281-40cb-aaef-ca18fe81c398",
-   "person": "dd8b23c8-e570-5667-b5ce-71500ec4d757",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.sunk_cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 0,
-      "chances": 2
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 1,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": -1,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 0,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 5,
-      "score": 80.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 1,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": -1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": 2,
-      "chances": 3,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 13,
-   "avatar": "f",
-   "ending": "bought_emi",
-   "balance": 18922,
-   "decisions": 13,
-   "presented": 13,
-   "events": 101,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 6,
-   "credits": 6,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 5,
-      "score": 80.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 2,
-      "chances": 4,
-      "score": 75.0,
-      "enough": false
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": 0.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     }
-    }
-   },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "enough": false
-     },
-     "VE": {
-      "net": 3,
-      "chances": 3,
-      "score": 100.0,
-      "enough": false
-     },
-     "IC": {
       "net": 2,
       "chances": 3,
       "score": 83.3,
       "enough": false
      },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": 0.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 2,
-      "chances": 4,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     },
-     "PL": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "band": "strong",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": 0.0,
-      "band": "low",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "band": "low",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "14181f86-3a60-4d7c-b960-98b1135ee879",
-   "person": "0d1c0244-2e15-5959-9c17-c04a9ff72200",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": -1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 1,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 2,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 3,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 4,
-      "chances": 5,
-      "score": 90.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": -2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 14,
-   "avatar": "m",
-   "ending": "not_yet",
-   "balance": 10820,
-   "decisions": 13,
-   "presented": 13,
-   "events": 104,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 6,
-   "credits": 6,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "enough": false
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
      "FT": {
       "net": 0,
       "chances": 2,
@@ -6766,1270 +6546,15 @@
       "enough": false
      },
      "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     }
-    }
-   },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 3,
-      "chances": 3,
-      "score": 100.0,
-      "enough": false
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 0,
-      "chances": 1,
-      "score": 50.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "band": "strong",
-      "enough": false
-     },
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "FT": {
       "net": 0,
       "chances": 2,
       "score": 50.0,
-      "band": "steady",
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "c6609d98-1207-4555-bd3c-00e36dafecc0",
-   "person": "d8f5d0a6-9d27-5cdd-ad8a-589027d448bd",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 0,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 0,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 15,
-   "avatar": "f",
-   "ending": "bought_tight",
-   "balance": 820,
-   "decisions": 13,
-   "presented": 13,
-   "events": 105,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 7,
-   "credits": 6,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "enough": false
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
       "enough": false
      }
     }
    },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 3,
-      "chances": 3,
-      "score": 100.0,
-      "enough": false
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "band": "strong",
-      "enough": false
-     },
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "1fd72bf3-30c3-4174-b69e-3a08c4b30f48",
-   "person": "84c92d44-b56c-5de8-aab0-f18bb350d4f3",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": 1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
-  },
-  {
-   "run": 16,
-   "avatar": "m",
-   "ending": "bought_with_cushion",
-   "balance": 2620,
-   "decisions": 13,
-   "presented": 13,
-   "events": 104,
-   "problems": [],
-   "ledger_ok": true,
-   "payments": 6,
-   "credits": 6,
-   "spec": {
-    "tags": {
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "enough": false
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     }
-    }
-   },
-   "repo": {
-    "tags": {
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "enough": true
-     },
-     "IC": {
-      "net": 3,
-      "chances": 3,
-      "score": 100.0,
-      "enough": false
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 1,
-      "score": 100.0,
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "enough": false
-     }
-    }
-   },
-   "backend": {
-    "tags": {
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 0,
-      "chances": 1
-     },
-     "VE.terms": {
-      "net": -1,
-      "chances": 2
-     },
-     "VE.investigate": {
-      "net": 0,
-      "chances": 2
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": 87.5,
-      "band": "strong",
-      "enough": false
-     },
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "VE": {
-      "net": -1,
-      "chances": 5,
-      "score": 40.0,
-      "band": "developing",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": 100.0,
-      "band": "strong",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": 75.0,
-      "band": "strong",
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": 25.0,
-      "band": "low",
-      "enough": false
-     }
-    },
-    "skipped": []
-   },
-   "attempt_id": "61b40239-8404-4f1a-a024-0261f5b08ef8",
-   "person": "272ff2b2-9123-5431-a101-675163d3aed0",
-   "alpha": {
-    "tags": {
-     "AD.learning": {
-      "net": 0,
-      "chances": 1
-     },
-     "AD.revision": {
-      "net": -1,
-      "chances": 1
-     },
-     "FT.adherence": {
-      "net": 1,
-      "chances": 1
-     },
-     "FT.rule": {
-      "net": 0,
-      "chances": 1
-     },
-     "IC.delay": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.offer": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.restraint": {
-      "net": 1,
-      "chances": 1
-     },
-     "IC.status": {
-      "net": 0,
-      "chances": 1
-     },
-     "PL.allocation": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.future_income": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.liquidity": {
-      "net": 1,
-      "chances": 1
-     },
-     "PL.obligation": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.affordability": {
-      "net": 1,
-      "chances": 1
-     },
-     "RJ.leverage": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.cost": {
-      "net": 1,
-      "chances": 1
-     },
-     "VE.investigate": {
-      "net": 2,
-      "chances": 2
-     },
-     "VE.terms": {
-      "net": 2,
-      "chances": 2
-     }
-    },
-    "traits": {
-     "IC": {
-      "net": 3,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "PL": {
-      "net": 4,
-      "chances": 4,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "VE": {
-      "net": 5,
-      "chances": 5,
-      "score": 100.0,
-      "band": "strong",
-      "enough": true
-     },
-     "RJ": {
-      "net": 2,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "FT": {
-      "net": 1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     },
-     "AD": {
-      "net": -1,
-      "chances": 2,
-      "score": null,
-      "band": "not_enough",
-      "enough": false
-     }
-    }
-   }
+   "attempt_id": "da65dfe0-ded6-4285-b42c-fb516d952c18",
+   "person": "6aa4c429-2b17-5a01-92f5-4d12f30ed5c6"
   }
  ]
 }
